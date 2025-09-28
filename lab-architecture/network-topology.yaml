@@ -1,0 +1,130 @@
+# Lab Network Topology Configuration
+networks:
+  dmz:
+    name: "DMZ-Network"
+    subnet: "192.168.1.0/24"
+    gateway: "192.168.1.1"
+    description: "Demilitarized zone for web services"
+    
+  internal:
+    name: "Internal-Network" 
+    subnet: "192.168.100.0/24"
+    gateway: "192.168.100.1"
+    description: "Internal corporate network"
+    
+  management:
+    name: "Management-Network"
+    subnet: "192.168.200.0/24"
+    gateway: "192.168.200.1"
+    description: "Management and monitoring network"
+
+# VM Configuration
+virtual_machines:
+  dc-01:
+    name: "DC-01"
+    role: "Domain Controller"
+    os: "Windows Server 2022"
+    networks:
+      - name: "Internal-Network"
+        ip: "192.168.100.10"
+        mac: "08:00:27:00:00:01"
+    resources:
+      cpu: 2
+      memory: 4096
+      disk: 80
+    services:
+      - "Active Directory Domain Services"
+      - "DNS Server"
+      - "DHCP Server"
+      - "File Server"
+    
+  ws-01:
+    name: "WS-01"
+    role: "Workstation"
+    os: "Windows 10/11"
+    networks:
+      - name: "Internal-Network"
+        ip: "192.168.100.20"
+        mac: "08:00:27:00:00:02"
+    resources:
+      cpu: 2
+      memory: 4096
+      disk: 60
+    services:
+      - "Microsoft Office"
+      - "Web Browser"
+      - "VPN Client"
+      - "Antivirus"
+    
+  web-01:
+    name: "WEB-01"
+    role: "Web Server"
+    os: "Ubuntu 22.04"
+    networks:
+      - name: "DMZ-Network"
+        ip: "192.168.1.10"
+        mac: "08:00:27:00:00:03"
+      - name: "Internal-Network"
+        ip: "192.168.100.30"
+        mac: "08:00:27:00:00:04"
+    resources:
+      cpu: 2
+      memory: 2048
+      disk: 40
+    services:
+      - "Apache/Nginx"
+      - "MySQL/PostgreSQL"
+      - "PHP/Node.js"
+      - "Vulnerable Web Apps"
+    
+  att-01:
+    name: "ATT-01"
+    role: "Attacker Machine"
+    os: "Kali Linux"
+    networks:
+      - name: "Internal-Network"
+        ip: "192.168.100.100"
+        mac: "08:00:27:00:00:05"
+    resources:
+      cpu: 4
+      memory: 8192
+      disk: 100
+    services:
+      - "Red Team Tools"
+      - "C2 Frameworks"
+      - "Exploitation Tools"
+      - "Reconnaissance Tools"
+
+# Domain Configuration
+domain:
+  name: "LAB.local"
+  netbios: "LAB"
+  admin_user: "Administrator"
+  admin_password: "P@ssw0rd123!"
+  
+# Users and Groups
+users:
+  - username: "john.doe"
+    password: "Password123!"
+    groups: ["Domain Users", "Sales Team"]
+    description: "Sales Representative"
+    
+  - username: "jane.smith"
+    password: "Password123!"
+    groups: ["Domain Users", "IT Team"]
+    description: "IT Support"
+    
+  - username: "admin.user"
+    password: "AdminPass123!"
+    groups: ["Domain Admins", "Enterprise Admins"]
+    description: "Domain Administrator"
+
+groups:
+  - name: "Domain Admins"
+    type: "Security"
+    
+  - name: "IT Team"
+    type: "Security"
+    
+  - name: "Sales Team"
+    type: "Security"
